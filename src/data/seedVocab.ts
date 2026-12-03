@@ -1,0 +1,100 @@
+import { VocabularyItem } from '../types/vocab';
+
+const NOW = 1733184000000;
+
+export const SEED_VOCABULARIES: VocabularyItem[] = [
+  {
+    id: '기억하다_verb',
+    hangul: '기억하다',
+    partOfSpeech: 'verb',
+    meaningZhTW: ['記得', '記憶', '記住'],
+    exampleSimple: {
+      ko: '그 사람의 이름을 아직도 기억해요.',
+      zh: '我至今還記得那個人的名字。',
+    },
+    exampleOrigin: {
+      ko: '어린 시절에 함께 걸었던 골목길의 풍경을 선명하게 기억하고 있다.',
+      zh: '清楚地記著小時候曾一起走過的巷弄風景。',
+    },
+    category: '情感描述',
+    sourceTag: '內建精選',
+    level: 2,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: '분위기_noun',
+    hangul: '분위기',
+    partOfSpeech: 'noun',
+    meaningZhTW: ['氣氛', '氛圍'],
+    exampleSimple: {
+      ko: '이 카페는 분위기가 정말 좋아요.',
+      zh: '這間咖啡廳的氣氛真的很好。',
+    },
+    category: '日常對話',
+    sourceTag: '內建精選',
+    level: 2,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: '조용하다_adj',
+    hangul: '조용하다',
+    partOfSpeech: 'adj',
+    meaningZhTW: ['安靜的', '寧靜的'],
+    exampleSimple: {
+      ko: '도서관은 항상 조용해요.',
+      zh: '圖書館總是很安靜。',
+    },
+    category: '日常對話',
+    sourceTag: '內建精選',
+    level: 1,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: '약속_noun',
+    hangul: '약속',
+    partOfSpeech: 'noun',
+    meaningZhTW: ['約定', '約會', '承諾'],
+    exampleSimple: {
+      ko: '오늘 저녁에 친구와 약속이 있어요.',
+      zh: '今天晚上跟朋友有約。',
+    },
+    category: '日常對話',
+    sourceTag: '內建精選',
+    level: 1,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: '준비하다_verb',
+    hangul: '준비하다',
+    partOfSpeech: 'verb',
+    meaningZhTW: ['準備', '預備'],
+    exampleSimple: {
+      ko: '내일 여행을 위해 가방을 준비해요.',
+      zh: '為了明天的旅行在整理行李。',
+    },
+    category: '旅遊交通',
+    sourceTag: '內建精選',
+    level: 1,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+  {
+    id: '경험_noun',
+    hangul: '경험',
+    partOfSpeech: 'noun',
+    meaningZhTW: ['經驗', '體驗'],
+    exampleSimple: {
+      ko: '좋은 경험을 많이 했어요.',
+      zh: '累積了很多很棒的經驗。',
+    },
+    category: '職場商業',
+    sourceTag: '內建精選',
+    level: 2,
+    createdAt: NOW,
+    updatedAt: NOW,
+  },
+];

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#F7F6F2"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" stroke="#1F2A37" stroke-width="10"/>
+  <text x="256" y="316" text-anchor="middle" font-family="'Noto Serif TC', Georgia, 'Apple SD Gothic Neo', serif" font-size="220" font-weight="600" fill="#2E4762">한</text>
+</svg>

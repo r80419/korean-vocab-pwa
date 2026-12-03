@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    background-color: #F7F6F2;
+    color: #1F2A37;
+    font-family: "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-serif-title {
+  font-family: "Noto Serif TC", Georgia, "Apple SD Gothic Neo", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+}
+
+.card-washi {
+  background-color: #FFFFFF;
+  border: 1px solid #1F2A37;
+  box-shadow: 2px 2px 0px #CFD6DE;
+}
+
+.btn-washi {
+  border: 1px solid #1F2A37;
+  box-shadow: 2px 2px 0px #CFD6DE;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.btn-washi:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
