@@ -6,6 +6,7 @@ import {
   VocabularyItem,
 } from '../types/vocab';
 import { SEED_VOCABULARIES } from '../data/seedVocab';
+import { TOPIK_VOCABULARIES } from '../data/topikVocab';
 
 const DB_NAME = 'korean_vocab_db';
 const DB_VERSION = 1;
@@ -13,6 +14,8 @@ const STORE_VOCAB = 'vocabularies';
 const STORE_PROGRESS = 'progress';
 const SETTINGS_KEY = 'korean_vocab_settings_v1';
 const STATS_KEY = 'korean_vocab_stats_v1';
+const SEED_VERSION_KEY = 'korean_vocab_seed_version_v1';
+export const TOPIK_SEED_VERSION = 1;
 
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -60,6 +63,12 @@ export async function initializeDBIfEmpty(): Promise<void> {
   const existing = await getAllVocabularies();
   if (existing.length === 0) {
     await putManyToStore(STORE_VOCAB, SEED_VOCABULARIES);
+  }
+
+  const installedVersion = Number(localStorage.getItem(SEED_VERSION_KEY) ?? '0');
+  if (installedVersion < TOPIK_SEED_VERSION) {
+    await upsertVocabularies([...SEED_VOCABULARIES, ...TOPIK_VOCABULARIES]);
+    localStorage.setItem(SEED_VERSION_KEY, String(TOPIK_SEED_VERSION));
   }
 }
 
