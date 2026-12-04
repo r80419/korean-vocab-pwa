@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AppSettings, DEFAULT_CATEGORIES, SyncState, VocabularyItem } from '../types/vocab';
 import { testGeminiConnection } from '../services/geminiExtractor';
+import { getKoreanVoiceStatus, speakKorean } from '../services/speech';
 
 interface SettingsViewProps {
   settings: AppSettings;
@@ -23,6 +24,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [newCategoryInput, setNewCategoryInput] = useState('');
   const [testingApi, setTestingApi] = useState(false);
   const [apiTestResult, setApiTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [speechTestResult, setSpeechTestResult] = useState<string | null>(null);
+
+  const handleTestSpeech = () => {
+    const status = getKoreanVoiceStatus();
+    const voiceLabel = status.koreanVoiceName ?? `未偵測到韓文語音 (總語音數 ${status.voiceCount})`;
+    setSpeechTestResult(`已送出測試（${voiceLabel}）...`);
+    speakKorean('안녕하세요', settings.speechRate, undefined, {
+      onStart: () => {
+        setSpeechTestResult(`播放中（${voiceLabel}）`);
+      },
+      onError: (msg) => {
+        setSpeechTestResult(`${msg}｜${voiceLabel}`);
+      },
+    });
+  };
 
   const handleTestGemini = async () => {
     setTestingApi(true);
@@ -148,27 +164,39 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        <div className="p-4 flex items-center justify-between">
-          <div>
-            <div className="text-sm font-medium text-[#1F2A37]">語音朗讀速度</div>
-            <div className="text-xs text-[#5B6775]">調整韓文發音語速</div>
+        <div className="p-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm font-medium text-[#1F2A37]">語音朗讀速度</div>
+              <div className="text-xs text-[#5B6775]">調整韓文發音語速</div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {[0.75, 1.0].map((rate) => (
+                <button
+                  key={rate}
+                  type="button"
+                  onClick={() => updateField('speechRate', rate)}
+                  className={`btn-washi px-3 py-1 rounded text-xs font-medium tabular-nums cursor-pointer ${
+                    settings.speechRate === rate
+                      ? 'bg-[#2E4762] text-[#FAF9F6]'
+                      : 'bg-[#FFFFFF] text-[#1F2A37]'
+                  }`}
+                >
+                  {rate}x
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            {[0.75, 1.0].map((rate) => (
-              <button
-                key={rate}
-                type="button"
-                onClick={() => updateField('speechRate', rate)}
-                className={`btn-washi px-3 py-1 rounded text-xs font-medium tabular-nums cursor-pointer ${
-                  settings.speechRate === rate
-                    ? 'bg-[#2E4762] text-[#FAF9F6]'
-                    : 'bg-[#FFFFFF] text-[#1F2A37]'
-                }`}
-              >
-                {rate}x
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={handleTestSpeech}
+            className="btn-washi w-full py-2 bg-[#FFFFFF] rounded text-xs font-medium text-[#1F2A37] cursor-pointer"
+          >
+            測試韓文發音（안녕하세요）
+          </button>
+          {speechTestResult && (
+            <p className="text-xs text-[#5B6775]">{speechTestResult}</p>
+          )}
         </div>
       </div>
 
